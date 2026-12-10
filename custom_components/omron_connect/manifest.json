@@ -1,0 +1,13 @@
+{
+  "domain": "omron_connect",
+  "name": "Omron Connect",
+  "codeowners": [],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/geertmeersman/omron_connect",
+  "integration_type": "hub",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/geertmeersman/omron_connect/issues",
+  "requirements": [],
+  "version": "v0.1.0"
+}

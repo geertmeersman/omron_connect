@@ -1,0 +1,38 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Omron Connect",
+        "description": "Verbind met je Omron Connect account. Er wordt een eenmalige code naar je e-mailadres gestuurd.",
+        "data": {
+          "email": "E-mailadres",
+          "region": "Regio",
+          "country": "Landcode (bv. BE, NL, DE)"
+        }
+      },
+      "otp": {
+        "title": "Verificatiecode",
+        "description": "Voer de code in die naar {email} gestuurd werd.",
+        "data": {
+          "otp_code": "Verificatiecode"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Ongeldige code of inloggegevens",
+      "cannot_connect": "Kan geen verbinding maken",
+      "unknown": "Onbekende fout"
+    },
+    "abort": {
+      "already_configured": "Account is al geconfigureerd"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "bp_systolic": { "name": "Systolisch" },
+      "bp_diastolic": { "name": "Diastolisch" },
+      "bp_pulse": { "name": "Hartslag" },
+      "bp_last_measurement": { "name": "Laatste meting" }
+    }
+  }
+}

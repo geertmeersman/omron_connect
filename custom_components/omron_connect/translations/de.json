@@ -1,0 +1,38 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Omron Connect",
+        "description": "Verbinden Sie sich mit Ihrem Omron Connect-Konto. Ein Einmalcode wird an Ihre E-Mail-Adresse gesendet.",
+        "data": {
+          "email": "E-Mail-Adresse",
+          "region": "Region",
+          "country": "Ländercode (z.B. DE, AT, CH)"
+        }
+      },
+      "otp": {
+        "title": "Bestätigungscode",
+        "description": "Geben Sie den an {email} gesendeten Code ein.",
+        "data": {
+          "otp_code": "Bestätigungscode"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Ungültiger Code oder Anmeldedaten",
+      "cannot_connect": "Verbindung nicht möglich",
+      "unknown": "Unbekannter Fehler"
+    },
+    "abort": {
+      "already_configured": "Konto bereits konfiguriert"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "bp_systolic": { "name": "Systolisch" },
+      "bp_diastolic": { "name": "Diastolisch" },
+      "bp_pulse": { "name": "Puls" },
+      "bp_last_measurement": { "name": "Letzte Messung" }
+    }
+  }
+}
