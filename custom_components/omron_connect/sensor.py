@@ -66,39 +66,47 @@ class OmronSensor(CoordinatorEntity, SensorEntity):
 
     @property
     def unique_id(self) -> str:
+        """Return unique ID."""
         return f"{DOMAIN}_{self._entry.data[CONF_EMAIL]}_{self._item_key}"
 
     @property
     def translation_key(self) -> str | None:
+        """Return translation key."""
         return self._translation_key
 
     @property
     def native_value(self):
+        """Return native value."""
         item = self._item
         return item.state if item else None
 
     @property
     def native_unit_of_measurement(self) -> str | None:
+        """Return unit of measurement."""
         item = self._item
         return item.unit if item else None
 
     @property
     def icon(self) -> str | None:
+        """Return icon."""
         item = self._item
         return item.icon if item else None
 
     @property
     def state_class(self) -> SensorStateClass | None:
+        """Return state class."""
         item = self._item
         return SENSOR_STATE_CLASS.get(item.type) if item else None
 
     @property
     def extra_state_attributes(self) -> dict:
+        """Return extra state attributes."""
         item = self._item
         return item.extra_attributes if item else {}
 
     @property
     def device_info(self) -> DeviceInfo:
+        """Return device info."""
         item = self._item
         if item:
             return DeviceInfo(
