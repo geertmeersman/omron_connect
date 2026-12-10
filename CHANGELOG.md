@@ -1,5 +1,13 @@
 # Changelog
 
+## [v0.1.2](https://github.com/geertmeersman/omron_connect/tree/v0.1.2) (2026-12-10)
+
+[Full Changelog](https://github.com/geertmeersman/omron_connect/compare/v0.1.1...v0.1.2)
+
+**Merged pull requests:**
+
+- fix: match card entities on translation\_key instead of entity\_id suffix [\#2](https://github.com/geertmeersman/omron_connect/pull/2) ([geertmeersman](https://github.com/geertmeersman))
+
 ## [v0.1.1](https://github.com/geertmeersman/omron_connect/tree/v0.1.1) (2026-12-10)
 
 [Full Changelog](https://github.com/geertmeersman/omron_connect/compare/v0.1.0...v0.1.1)
