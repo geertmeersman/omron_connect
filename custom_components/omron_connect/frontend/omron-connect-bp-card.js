@@ -157,10 +157,11 @@ class OmronBpCard extends HTMLElement {
     for (const [entityId, entity] of Object.entries(this._hass.entities)) {
       if (entity.platform !== 'omron_connect') continue;
       if (entity.device_id !== deviceId) continue;
-      if (entityId.endsWith('_systolic')) result.systolic = entityId;
-      else if (entityId.endsWith('_diastolic')) result.diastolic = entityId;
-      else if (entityId.endsWith('_pulse')) result.pulse = entityId;
-      else if (entityId.endsWith('_last_measurement')) result.last = entityId;
+      const tk = entity.translation_key;
+      if (tk === 'bp_systolic') result.systolic = entityId;
+      else if (tk === 'bp_diastolic') result.diastolic = entityId;
+      else if (tk === 'bp_pulse') result.pulse = entityId;
+      else if (tk === 'bp_last_measurement') result.last = entityId;
     }
     return result;
   }
