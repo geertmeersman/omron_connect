@@ -1,6 +1,7 @@
 {
   "domain": "omron_connect",
   "name": "Omron Connect",
+  "categories": ["health_wellbeing"],
   "codeowners": ["@geertmeersman"],
   "config_flow": true,
   "dependencies": ["http", "lovelace"],
