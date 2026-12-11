@@ -2,7 +2,6 @@
      alt="Omron Connect"
      align="right"
      style="width: 200px; margin-right: 10px;" />
-
 # Omron Connect for Home Assistant
 
 A Home Assistant integration to monitor your blood pressure and health data from the Omron Connect platform.
