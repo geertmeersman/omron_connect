@@ -1,5 +1,13 @@
 # Changelog
 
+## [v0.3.0](https://github.com/geertmeersman/omron_connect/tree/v0.3.0) (2026-12-11)
+
+[Full Changelog](https://github.com/geertmeersman/omron_connect/compare/v0.2.0...v0.3.0)
+
+**Merged pull requests:**
+
+- feat: add translations for refresh button and fix entity naming [\#4](https://github.com/geertmeersman/omron_connect/pull/4) ([geertmeersman](https://github.com/geertmeersman))
+
 ## [v0.2.0](https://github.com/geertmeersman/omron_connect/tree/v0.2.0) (2026-12-11)
 
 [Full Changelog](https://github.com/geertmeersman/omron_connect/compare/v0.1.2...v0.2.0)
