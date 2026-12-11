@@ -7,14 +7,6 @@
 
 A Home Assistant integration to monitor your blood pressure and health data from the Omron Connect platform.
 
-## Features
-
-- 🩺 Blood pressure sensors (systolic, diastolic, pulse)
-- 📅 Last measurement sensor
-- 💾 Local history storage (preserved across restarts)
-- ⚠️ AFib and irregular heartbeat detection
-- 🌍 Supports EU, US and JP regions
-
 ---
 
 [![Maintainer](https://img.shields.io/badge/maintainer-Geert%20Meersman-green?style=for-the-badge&logo=github)](https://github.com/geertmeersman)
@@ -33,6 +25,14 @@ A Home Assistant integration to monitor your blood pressure and health data from
 [![Latest Release](https://img.shields.io/github/v/release/geertmeersman/omron_connect?logo=github)](https://github.com/geertmeersman/omron_connect/releases)
 [![Downloads (latest release)](https://img.shields.io/github/downloads/geertmeersman/omron_connect/latest/total)](https://github.com/geertmeersman/omron_connect/releases/latest)
 [![Last Commit](https://img.shields.io/github/last-commit/geertmeersman/omron_connect)](https://github.com/geertmeersman/omron_connect/commits)
+
+## Features
+
+- 🩺 Blood pressure sensors (systolic, diastolic, pulse)
+- 📅 Last measurement sensor
+- 💾 Local history storage (preserved across restarts)
+- ⚠️ AFib and irregular heartbeat detection
+- 🌍 Supports EU, US and JP regions
 
 ---
 
