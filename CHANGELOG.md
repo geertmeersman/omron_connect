@@ -1,5 +1,13 @@
 # Changelog
 
+## [v0.2.0](https://github.com/geertmeersman/omron_connect/tree/v0.2.0) (2026-12-11)
+
+[Full Changelog](https://github.com/geertmeersman/omron_connect/compare/v0.1.2...v0.2.0)
+
+**Merged pull requests:**
+
+- feat: add refresh button entity and card refresh icon [\#3](https://github.com/geertmeersman/omron_connect/pull/3) ([geertmeersman](https://github.com/geertmeersman))
+
 ## [v0.1.2](https://github.com/geertmeersman/omron_connect/tree/v0.1.2) (2026-12-10)
 
 [Full Changelog](https://github.com/geertmeersman/omron_connect/compare/v0.1.1...v0.1.2)
