@@ -29,7 +29,7 @@
   },
   "entity": {
     "button": {
-      "refresh": { "name": "Refresh data" }
+      "refresh": { "name": "Refresh" }
     },
     "sensor": {
       "bp_systolic": { "name": "Systolic" },

@@ -19,14 +19,9 @@ async def async_setup_entry(
 ) -> None:
     """Set up Omron buttons."""
     coordinator = hass.data[DOMAIN][entry.entry_id]
-    # One refresh button per device_key found in coordinator data
-    seen = set()
-    buttons = []
-    for item in coordinator.data.values():
-        if item.device_key not in seen:
-            seen.add(item.device_key)
-            buttons.append(OmronRefreshButton(coordinator, entry, item.device_key, item.device_name, item.device_model))
-    async_add_entities(buttons)
+    item = next(iter(coordinator.data.values()), None)
+    if item:
+        async_add_entities([OmronRefreshButton(coordinator, entry, item.device_key, item.device_name, item.device_model)])
 
 
 class OmronRefreshButton(CoordinatorEntity, ButtonEntity):
@@ -34,13 +29,14 @@ class OmronRefreshButton(CoordinatorEntity, ButtonEntity):
 
     _attr_has_entity_name = True
     _attr_translation_key = "refresh"
+    _attr_name = "Refresh"
 
     def __init__(self, coordinator, entry: ConfigEntry, device_key: str, device_name: str, device_model: str) -> None:
         """Initialize OmronRefreshButton."""
         super().__init__(coordinator)
         self._entry = entry
         self._device_key = device_key
-        self._attr_unique_id = f"{DOMAIN}_{entry.data[CONF_EMAIL]}_{device_key}_refresh"
+        self._attr_unique_id = f"{DOMAIN}_{entry.data[CONF_EMAIL]}_refresh"
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, device_key)},
             name=device_name,
