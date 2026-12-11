@@ -28,6 +28,9 @@
     }
   },
   "entity": {
+    "button": {
+      "refresh": { "name": "Actualiser" }
+    },
     "sensor": {
       "bp_systolic": { "name": "Systolique" },
       "bp_diastolic": { "name": "Diastolique" },
