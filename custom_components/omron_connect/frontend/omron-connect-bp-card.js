@@ -162,6 +162,7 @@ class OmronBpCard extends HTMLElement {
       else if (tk === 'bp_diastolic') result.diastolic = entityId;
       else if (tk === 'bp_pulse') result.pulse = entityId;
       else if (tk === 'bp_last_measurement') result.last = entityId;
+      else if (tk === 'refresh') result.refresh = entityId;
     }
     return result;
   }
@@ -170,6 +171,10 @@ class OmronBpCard extends HTMLElement {
     const e = this._entities();
     return [e.systolic, e.diastolic, e.pulse, e.last]
       .some(id => id && old.states[id] !== hass.states[id]);
+  }
+
+  _pressRefresh(entityId) {
+    this._hass.callService('button', 'press', { entity_id: entityId });
   }
 
   _s(id) { return id ? (this._hass.states[id]?.state ?? null) : null; }
@@ -310,6 +315,7 @@ class OmronBpCard extends HTMLElement {
             <div class="header-sub">${lastDate ? _formatDate(this._hass, lastDate) : ''} · ${history.length} ${t('measurements')}</div>
           </div>
           ${cat ? `<div class="cat-pill">${_esc(cat.label)}</div>` : ''}
+          ${e.refresh ? `<button id="btn-refresh" title="Refresh" style="background:none;border:none;cursor:pointer;padding:4px;color:var(--secondary-text-color);display:flex;align-items:center;"><ha-icon icon="mdi:refresh" style="--mdc-icon-size:20px;"></ha-icon></button>` : ''}
         </div>
 
         <div class="values">
@@ -357,6 +363,7 @@ class OmronBpCard extends HTMLElement {
       </ha-card>
     `;
 
+    this.querySelector('#btn-refresh')?.addEventListener('click', ev => { ev.stopPropagation(); this._pressRefresh(e.refresh); });
     this.querySelector('#hdr')?.addEventListener('click', () => this._moreInfo(e.last));
     this.querySelector('#v-sys')?.addEventListener('click', () => this._moreInfo(e.systolic));
     this.querySelector('#v-dia')?.addEventListener('click', () => this._moreInfo(e.diastolic));
