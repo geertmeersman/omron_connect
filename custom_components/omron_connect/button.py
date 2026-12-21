@@ -1,4 +1,5 @@
 """Omron Connect button platform."""
+
 from __future__ import annotations
 
 from homeassistant.components.button import ButtonEntity
@@ -21,7 +22,17 @@ async def async_setup_entry(
     coordinator = hass.data[DOMAIN][entry.entry_id]
     item = next(iter(coordinator.data.values()), None)
     if item:
-        async_add_entities([OmronRefreshButton(coordinator, entry, item.device_key, item.device_name, item.device_model)])
+        async_add_entities(
+            [
+                OmronRefreshButton(
+                    coordinator,
+                    entry,
+                    item.device_key,
+                    item.device_name,
+                    item.device_model,
+                )
+            ]
+        )
 
 
 class OmronRefreshButton(CoordinatorEntity, ButtonEntity):
@@ -31,7 +42,14 @@ class OmronRefreshButton(CoordinatorEntity, ButtonEntity):
     _attr_translation_key = "refresh"
     _attr_name = "Refresh"
 
-    def __init__(self, coordinator, entry: ConfigEntry, device_key: str, device_name: str, device_model: str) -> None:
+    def __init__(
+        self,
+        coordinator,
+        entry: ConfigEntry,
+        device_key: str,
+        device_name: str,
+        device_model: str,
+    ) -> None:
         """Initialize OmronRefreshButton."""
         super().__init__(coordinator)
         self._entry = entry

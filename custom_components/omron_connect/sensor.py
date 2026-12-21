@@ -1,4 +1,5 @@
 """Omron Connect sensor platform."""
+
 from __future__ import annotations
 
 import logging
@@ -38,8 +39,7 @@ async def async_setup_entry(
     """Set up Omron sensors."""
     coordinator = hass.data[DOMAIN][entry.entry_id]
     entities = [
-        OmronSensor(coordinator, item_key, entry)
-        for item_key in coordinator.data
+        OmronSensor(coordinator, item_key, entry) for item_key in coordinator.data
     ]
     async_add_entities(entities)
 
