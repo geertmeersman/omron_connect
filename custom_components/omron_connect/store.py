@@ -47,3 +47,7 @@ class OmronStore:
         if changed:
             _LOGGER.debug("BP history grew from %d to %d records", before, len(existing))
         return changed
+
+    async def async_remove(self) -> None:
+        """Remove stored data."""
+        await self._store.async_remove()
