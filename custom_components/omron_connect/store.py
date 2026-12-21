@@ -1,4 +1,5 @@
 """Omron Connect persistent store."""
+
 from __future__ import annotations
 
 import logging
@@ -18,14 +19,18 @@ class OmronStore:
 
     def __init__(self, hass: HomeAssistant, entry_id: str) -> None:
         """Initialize store."""
-        self._store = Store(hass, STORAGE_VERSION, STORAGE_KEY.format(entry_id=entry_id))
+        self._store = Store(
+            hass, STORAGE_VERSION, STORAGE_KEY.format(entry_id=entry_id)
+        )
         self._data: dict[str, Any] = {}
 
     async def async_load(self) -> None:
         """Load data from storage."""
         stored = await self._store.async_load()
         self._data = stored or {}
-        _LOGGER.debug("Loaded %d BP records from store", len(self._data.get("bp_history", [])))
+        _LOGGER.debug(
+            "Loaded %d BP records from store", len(self._data.get("bp_history", []))
+        )
 
     async def async_save(self) -> None:
         """Save data to storage."""
@@ -41,11 +46,15 @@ class OmronStore:
         before = len(existing)
         for r in records:
             existing[r["measurementDate"]] = r
-        merged = sorted(existing.values(), key=lambda x: x["measurementDate"], reverse=True)
+        merged = sorted(
+            existing.values(), key=lambda x: x["measurementDate"], reverse=True
+        )
         self._data["bp_history"] = merged
         changed = len(existing) != before
         if changed:
-            _LOGGER.debug("BP history grew from %d to %d records", before, len(existing))
+            _LOGGER.debug(
+                "BP history grew from %d to %d records", before, len(existing)
+            )
         return changed
 
     async def async_remove(self) -> None:

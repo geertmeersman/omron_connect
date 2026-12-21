@@ -1,41 +1,51 @@
 {
   "config": {
-    "step": {
-      "user": {
-        "title": "Omron Connect",
-        "description": "Verbinden Sie sich mit Ihrem Omron Connect-Konto. Ein Einmalcode wird an Ihre E-Mail-Adresse gesendet.",
-        "data": {
-          "email": "E-Mail-Adresse",
-          "region": "Region",
-          "country": "Ländercode (z.B. DE, AT, CH)"
-        }
-      },
-      "otp": {
-        "title": "Bestätigungscode",
-        "description": "Geben Sie den an {email} gesendeten Code ein.",
-        "data": {
-          "otp_code": "Bestätigungscode"
-        }
-      }
-    },
-    "error": {
-      "invalid_auth": "Ungültiger Code oder Anmeldedaten",
-      "cannot_connect": "Verbindung nicht möglich",
-      "unknown": "Unbekannter Fehler"
-    },
     "abort": {
       "already_configured": "Konto bereits konfiguriert"
+    },
+    "error": {
+      "cannot_connect": "Verbindung nicht m\u00f6glich",
+      "invalid_auth": "Ung\u00fcltiger Code oder Anmeldedaten",
+      "unknown": "Unbekannter Fehler"
+    },
+    "step": {
+      "otp": {
+        "data": {
+          "otp_code": "Best\u00e4tigungscode"
+        },
+        "description": "Geben Sie den an {email} gesendeten Code ein.",
+        "title": "Best\u00e4tigungscode"
+      },
+      "user": {
+        "data": {
+          "country": "L\u00e4ndercode (z.B. DE, AT, CH)",
+          "email": "E-Mail-Adresse",
+          "region": "Region"
+        },
+        "description": "Verbinden Sie sich mit Ihrem Omron Connect-Konto. Ein Einmalcode wird an Ihre E-Mail-Adresse gesendet.",
+        "title": "Omron Connect"
+      }
     }
   },
   "entity": {
     "button": {
-      "refresh": { "name": "Aktualisieren" }
+      "refresh": {
+        "name": "Aktualisieren"
+      }
     },
     "sensor": {
-      "bp_systolic": { "name": "Systolisch" },
-      "bp_diastolic": { "name": "Diastolisch" },
-      "bp_pulse": { "name": "Puls" },
-      "bp_last_measurement": { "name": "Letzte Messung" }
+      "bp_diastolic": {
+        "name": "Diastolisch"
+      },
+      "bp_last_measurement": {
+        "name": "Letzte Messung"
+      },
+      "bp_pulse": {
+        "name": "Puls"
+      },
+      "bp_systolic": {
+        "name": "Systolisch"
+      }
     }
   }
 }

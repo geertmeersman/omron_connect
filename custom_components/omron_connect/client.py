@@ -1,8 +1,9 @@
 """Omron Connect API client."""
+
 from __future__ import annotations
 
-import logging
 from datetime import datetime, timezone
+import logging
 
 import requests
 
@@ -57,9 +58,7 @@ class OmronClient:
         if response.status_code == 401:
             raise OmronAuthException("Unauthorized")
         if not response.ok:
-            raise OmronServiceException(
-                f"HTTP {response.status_code}: {response.text}"
-            )
+            raise OmronServiceException(f"HTTP {response.status_code}: {response.text}")
         return response.json()
 
     def _get(self, endpoint: str, params: dict | None = None) -> dict:
@@ -78,9 +77,7 @@ class OmronClient:
         if response.status_code == 401:
             raise OmronAuthException("Unauthorized")
         if not response.ok:
-            raise OmronServiceException(
-                f"HTTP {response.status_code}: {response.text}"
-            )
+            raise OmronServiceException(f"HTTP {response.status_code}: {response.text}")
         return response.json()
 
     def request_otp(self, country: str = "BE") -> str:
@@ -150,14 +147,22 @@ class OmronClient:
         try:
             data = self._get(
                 "sync/bp",
-                params={"nextpaginationKey": 0, "lastSyncedTime": 0, "phoneIdentifier": self.email},
+                params={
+                    "nextpaginationKey": 0,
+                    "lastSyncedTime": 0,
+                    "phoneIdentifier": self.email,
+                },
             )
             return data.get("data", [])
         except OmronAuthException:
             self.refresh_access_token()
             data = self._get(
                 "sync/bp",
-                params={"nextpaginationKey": 0, "lastSyncedTime": 0, "phoneIdentifier": self.email},
+                params={
+                    "nextpaginationKey": 0,
+                    "lastSyncedTime": 0,
+                    "phoneIdentifier": self.email,
+                },
             )
             return data.get("data", [])
 
@@ -183,12 +188,14 @@ class OmronClient:
             for r in bp_history:
                 if r["measurementDate"] not in existing_dates:
                     all_readings.append(r)
-            all_readings = sorted(all_readings, key=lambda x: x["measurementDate"], reverse=True)
+            all_readings = sorted(
+                all_readings, key=lambda x: x["measurementDate"], reverse=True
+            )
 
         if all_readings:
             latest = all_readings[0]
             measurement_date = latest.get("measurementDate")
-            if isinstance(measurement_date, (int, float)):
+            if isinstance(measurement_date, int | float):
                 measurement_date = datetime.fromtimestamp(
                     measurement_date / 1000, tz=timezone.utc
                 ).isoformat()
@@ -216,7 +223,9 @@ class OmronClient:
                         "afib_detection": latest.get("atrialFibrillationDetection"),
                         "history": [
                             {
-                                "date": datetime.fromtimestamp(r["measurementDate"] / 1000, tz=timezone.utc).isoformat(),
+                                "date": datetime.fromtimestamp(
+                                    r["measurementDate"] / 1000, tz=timezone.utc
+                                ).isoformat(),
                                 "systolic": r["systolic"],
                                 "diastolic": r["diastolic"],
                                 "pulse": r["pulse"],
@@ -243,5 +252,9 @@ class OmronClient:
         # Return bp_readings separately so coordinator can update store
         data["__bp_readings__"] = bp_readings
 
-        _LOGGER.debug("Omron fetch_data returned %d items (%d BP records)", len(data), len(all_readings))
+        _LOGGER.debug(
+            "Omron fetch_data returned %d items (%d BP records)",
+            len(data),
+            len(all_readings),
+        )
         return data

@@ -1,8 +1,9 @@
 """Omron Connect integration."""
+
 from __future__ import annotations
 
-import logging
 from datetime import timedelta
+import logging
 from pathlib import Path
 
 from homeassistant.components.http import StaticPathConfig
@@ -52,13 +53,19 @@ async def _async_register_card(hass: HomeAssistant) -> None:
     hass.data[DOMAIN][CARD_REGISTERED] = True
 
     from homeassistant.loader import async_get_integration
+
     integration = await async_get_integration(hass, DOMAIN)
     url = f"{CARD_URL}?v={integration.version}"
 
     data = hass.data.get(LOVELACE_DOMAIN)
     resources = (
-        (data.get("resources") if isinstance(data, dict) else getattr(data, "resources", None))
-        if data else None
+        (
+            data.get("resources")
+            if isinstance(data, dict)
+            else getattr(data, "resources", None)
+        )
+        if data
+        else None
     )
 
     if resources is None or not hasattr(resources, "async_create_item"):
@@ -71,7 +78,8 @@ async def _async_register_card(hass: HomeAssistant) -> None:
     try:
         await resources.async_get_info()
         existing = [
-            item for item in (resources.async_items() or [])
+            item
+            for item in (resources.async_items() or [])
             if str(item.get("url", "")).split("?", 1)[0] == CARD_URL
         ]
         if not existing:
@@ -83,7 +91,8 @@ async def _async_register_card(hass: HomeAssistant) -> None:
     except (HomeAssistantError, KeyError, TypeError, ValueError) as err:
         _LOGGER.warning(
             "Could not register Lovelace card (%s). Add %s manually as a JavaScript module.",
-            err, url,
+            err,
+            url,
         )
 
 

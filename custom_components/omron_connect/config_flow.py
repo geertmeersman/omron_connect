@@ -1,13 +1,13 @@
 """Omron Connect config flow."""
+
 from __future__ import annotations
 
 import logging
 
-import voluptuous as vol
-
 from homeassistant import config_entries
 from homeassistant.const import CONF_EMAIL
 from homeassistant.data_entry_flow import FlowResult
+import voluptuous as vol
 
 from .client import OmronClient
 from .const import BASE_URLS, CONF_REGION, DEFAULT_REGION, DOMAIN
@@ -21,7 +21,9 @@ CONF_COUNTRY = "country"
 STEP_USER_SCHEMA = vol.Schema(
     {
         vol.Required(CONF_EMAIL): str,
-        vol.Required(CONF_REGION, default=DEFAULT_REGION): vol.In(list(BASE_URLS.keys())),
+        vol.Required(CONF_REGION, default=DEFAULT_REGION): vol.In(
+            list(BASE_URLS.keys())
+        ),
         vol.Required(CONF_COUNTRY, default="BE"): str,
     }
 )
