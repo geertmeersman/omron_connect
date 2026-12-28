@@ -1,5 +1,9 @@
 # Changelog
 
+## [v0.3.2](https://github.com/geertmeersman/omron_connect/tree/v0.3.2) (2026-12-28)
+
+[Full Changelog](https://github.com/geertmeersman/omron_connect/compare/v0.3.1...v0.3.2)
+
 ## [v0.3.1](https://github.com/geertmeersman/omron_connect/tree/v0.3.1) (2026-12-21)
 
 [Full Changelog](https://github.com/geertmeersman/omron_connect/compare/v0.3.0...v0.3.1)
