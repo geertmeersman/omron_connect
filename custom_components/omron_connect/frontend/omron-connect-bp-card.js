@@ -16,6 +16,7 @@ const OMRON_I18N = {
     show_history: 'Historiek tabel',
     show_chart: 'Grafiek',
     device: 'Apparaat',
+    export_csv: 'Exporteer CSV',
     cat_optimal: 'Optimaal',
     cat_normal: 'Normaal',
     cat_high_normal: 'Hoog normaal',
@@ -40,6 +41,7 @@ const OMRON_I18N = {
     show_history: 'History table',
     show_chart: 'Chart',
     device: 'Device',
+    export_csv: 'Export CSV',
     cat_optimal: 'Optimal',
     cat_normal: 'Normal',
     cat_high_normal: 'High normal',
@@ -64,6 +66,7 @@ const OMRON_I18N = {
     show_history: 'Tableau historique',
     show_chart: 'Graphique',
     device: 'Appareil',
+    export_csv: 'Exporter CSV',
     cat_optimal: 'Optimal',
     cat_normal: 'Normal',
     cat_high_normal: 'Normal élevé',
@@ -88,6 +91,7 @@ const OMRON_I18N = {
     show_history: 'Verlaufstabelle',
     show_chart: 'Diagramm',
     device: 'Gerät',
+    export_csv: 'CSV exportieren',
     cat_optimal: 'Optimal',
     cat_normal: 'Normal',
     cat_high_normal: 'Hoch normal',
@@ -175,6 +179,27 @@ class OmronBpCard extends HTMLElement {
 
   _pressRefresh(entityId) {
     this._hass.callService('button', 'press', { entity_id: entityId });
+  }
+
+  _exportCsv(history) {
+    if (!history || history.length === 0) return;
+    const headers = ['date', 'systolic', 'diastolic', 'pulse', 'afib'];
+    const rows = history.map(r => [
+      r.date ?? '',
+      r.systolic ?? '',
+      r.diastolic ?? '',
+      r.pulse ?? '',
+      r.afib ?? 0,
+    ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
+
+    const csv = [headers.join(','), ...rows].join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `omron_bp_history_${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
   }
 
   _s(id) { return id ? (this._hass.states[id]?.state ?? null) : null; }
@@ -315,6 +340,7 @@ class OmronBpCard extends HTMLElement {
             <div class="header-sub">${lastDate ? _formatDate(this._hass, lastDate) : ''} · ${history.length} ${t('measurements')}</div>
           </div>
           ${cat ? `<div class="cat-pill">${_esc(cat.label)}</div>` : ''}
+          ${history.length > 0 ? `<button id="btn-export" title="${_esc(t('export_csv'))}" style="background:none;border:none;cursor:pointer;padding:4px;color:var(--secondary-text-color);display:flex;align-items:center;"><ha-icon icon="mdi:download" style="--mdc-icon-size:20px;"></ha-icon></button>` : ''}
           ${e.refresh ? `<button id="btn-refresh" title="Refresh" style="background:none;border:none;cursor:pointer;padding:4px;color:var(--secondary-text-color);display:flex;align-items:center;"><ha-icon icon="mdi:refresh" style="--mdc-icon-size:20px;"></ha-icon></button>` : ''}
         </div>
 
@@ -363,6 +389,7 @@ class OmronBpCard extends HTMLElement {
       </ha-card>
     `;
 
+    this.querySelector('#btn-export')?.addEventListener('click', ev => { ev.stopPropagation(); this._exportCsv(history); });
     this.querySelector('#btn-refresh')?.addEventListener('click', ev => { ev.stopPropagation(); this._pressRefresh(e.refresh); });
     this.querySelector('#hdr')?.addEventListener('click', () => this._moreInfo(e.last));
     this.querySelector('#v-sys')?.addEventListener('click', () => this._moreInfo(e.systolic));
