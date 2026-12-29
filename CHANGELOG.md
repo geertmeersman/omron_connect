@@ -1,5 +1,13 @@
 # Changelog
 
+## [v0.3.3](https://github.com/geertmeersman/omron_connect/tree/v0.3.3) (2026-12-29)
+
+[Full Changelog](https://github.com/geertmeersman/omron_connect/compare/v0.3.2...v0.3.3)
+
+**Merged pull requests:**
+
+- fix: token logging, persist refreshed tokens, add reauth, escape card values, and ensure sensors on setup [\#6](https://github.com/geertmeersman/omron_connect/pull/6) ([geertmeersman](https://github.com/geertmeersman))
+
 ## [v0.3.2](https://github.com/geertmeersman/omron_connect/tree/v0.3.2) (2026-12-28)
 
 [Full Changelog](https://github.com/geertmeersman/omron_connect/compare/v0.3.1...v0.3.2)
