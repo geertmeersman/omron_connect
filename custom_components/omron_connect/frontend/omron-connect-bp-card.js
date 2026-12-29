@@ -233,11 +233,11 @@ class OmronBpCard extends HTMLElement {
           const c = _bpCategory(this._hass, r.systolic, r.diastolic);
           const afibIcon = r.afib ? `<ha-icon icon="mdi:heart-flash" style="--mdc-icon-size:13px;color:#e05c6a;" title="${t('afib')}"></ha-icon>` : '';
           return `<tr>
-            <td>${_formatDate(this._hass, r.date)}</td>
-            <td style="color:#e05c6a;font-weight:600;">${r.systolic}</td>
-            <td style="color:#4a90d9;font-weight:600;">${r.diastolic}</td>
-            <td style="color:#4caf50;">${r.pulse}</td>
-            <td><span class="cat-badge" style="background:${c.bg};color:${c.color};">${c.label}</span>${afibIcon}</td>
+            <td>${_esc(_formatDate(this._hass, r.date))}</td>
+            <td style="color:#e05c6a;font-weight:600;">${_esc(r.systolic)}</td>
+            <td style="color:#4a90d9;font-weight:600;">${_esc(r.diastolic)}</td>
+            <td style="color:#4caf50;">${_esc(r.pulse)}</td>
+            <td><span class="cat-badge" style="background:${c.bg};color:${c.color};">${_esc(c.label)}</span>${afibIcon}</td>
           </tr>`;
         }).join('')
       : `<tr><td colspan="5" style="color:var(--secondary-text-color);text-align:center;">${t('no_data')}</td></tr>`;
