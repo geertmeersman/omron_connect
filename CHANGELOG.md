@@ -1,5 +1,17 @@
 # Changelog
 
+## [v0.4.0](https://github.com/geertmeersman/omron_connect/tree/v0.4.0) (2026-12-29)
+
+[Full Changelog](https://github.com/geertmeersman/omron_connect/compare/v0.3.3.beta1...v0.4.0)
+
+**Merged pull requests:**
+
+- feat: export csv in frontend card [\#7](https://github.com/geertmeersman/omron_connect/pull/7) ([geertmeersman](https://github.com/geertmeersman))
+
+## [v0.3.3.beta1](https://github.com/geertmeersman/omron_connect/tree/v0.3.3.beta1) (2026-12-29)
+
+[Full Changelog](https://github.com/geertmeersman/omron_connect/compare/v0.3.3...v0.3.3.beta1)
+
 ## [v0.3.3](https://github.com/geertmeersman/omron_connect/tree/v0.3.3) (2026-12-29)
 
 [Full Changelog](https://github.com/geertmeersman/omron_connect/compare/v0.3.2...v0.3.3)
