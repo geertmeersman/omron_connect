@@ -28,7 +28,9 @@ A Home Assistant integration to monitor your blood pressure and health data from
 - 🩺 Blood pressure sensors (systolic, diastolic, pulse)
 - 📅 Last measurement sensor
 - 💾 Local history storage (preserved across restarts)
+- 📥 One-click CSV export of measurement history from the Lovelace card
 - ⚠️ AFib and irregular heartbeat detection
+- 🔄 Automatic token refresh and built-in OTP re-authentication
 - 🌍 Supports EU, US and JP regions
 
 ---
@@ -41,7 +43,7 @@ A Home Assistant integration to monitor your blood pressure and health data from
   - [Sensors](#sensors)
   - [Installation](#installation)
     - [Using the Home Assistant Marketplace (recommended)](#using-the-home-assistant-marketplace-recommended)
-    - [Manual](#manual)
+    - [Manual Installation](#manual-installation)
   - [Authentication](#authentication)
   - [Supported regions](#supported-regions)
   - [Lovelace card](#lovelace-card)
@@ -89,7 +91,7 @@ Omron Connect uses **OTP (One-Time Password)** authentication — no password is
 1. Enter your email address, region and country code
 2. A one-time code is sent to your email
 3. Enter the code in Home Assistant
-4. Tokens are stored securely in HA storage and refreshed automatically
+4. Tokens are stored securely in HA storage, refreshed automatically and persisted when rotated. If a token expires or is revoked, Home Assistant will prompt you to re-authenticate via OTP without losing your stored history.
 
 ---
 
@@ -117,6 +119,7 @@ The card shows:
 - Sparkline chart of the full measurement history
 - History table with the last 10 measurements
 - AFib and irregular heartbeat badges when detected
+- **CSV export button** to download the full measurement history directly in your browser (no files saved on the Home Assistant server)
 - Multilingual: NL, EN, FR, DE
 
 → Full Lovelace documentation: [docs/lovelace.md](docs/lovelace.md)
