@@ -11,7 +11,7 @@ from homeassistant.components.lovelace import DOMAIN as LOVELACE_DOMAIN
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_EMAIL, Platform
 from homeassistant.core import HomeAssistant
-from homeassistant.exceptions import HomeAssistantError
+from homeassistant.exceptions import ConfigEntryAuthFailed, HomeAssistantError
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
 from .client import OmronClient
@@ -116,12 +116,25 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         try:
             bp_history = store.get_bp_history()
             data = await hass.async_add_executor_job(client.fetch_data, bp_history)
+
+            new_access, new_refresh = client.tokens
+            if new_access and (
+                new_access != entry.data.get("access_token")
+                or (new_refresh and new_refresh != entry.data.get("refresh_token"))
+            ):
+                updated_data = {
+                    **entry.data,
+                    "access_token": new_access,
+                    "refresh_token": new_refresh or entry.data.get("refresh_token"),
+                }
+                hass.config_entries.async_update_entry(entry, data=updated_data)
+
             new_readings = data.pop("__bp_readings__", [])
             if new_readings and store.update_bp_history(new_readings):
                 await store.async_save()
             return data
         except OmronAuthException as err:
-            raise UpdateFailed(f"Authentication error: {err}") from err
+            raise ConfigEntryAuthFailed(f"Authentication error: {err}") from err
         except OmronServiceException as err:
             raise UpdateFailed(f"Service error: {err}") from err
 

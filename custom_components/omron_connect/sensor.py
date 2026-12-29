@@ -12,6 +12,7 @@ from homeassistant.helpers.entity import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
+from .client import format_entity_name
 from .const import DOMAIN
 from .models import OmronItem
 
@@ -30,6 +31,13 @@ BP_TRANSLATION_KEYS = {
     "bp_last_measurement": "bp_last_measurement",
 }
 
+BP_ITEM_SUFFIXES = (
+    "bp_systolic",
+    "bp_diastolic",
+    "bp_pulse",
+    "bp_last_measurement",
+)
+
 
 async def async_setup_entry(
     hass: HomeAssistant,
@@ -38,8 +46,16 @@ async def async_setup_entry(
 ) -> None:
     """Set up Omron sensors."""
     coordinator = hass.data[DOMAIN][entry.entry_id]
+    email = entry.data[CONF_EMAIL]
+
+    expected_keys = [
+        format_entity_name(f"{email} {suffix}") for suffix in BP_ITEM_SUFFIXES
+    ]
+    extra_keys = [key for key in (coordinator.data or {}) if key not in expected_keys]
+
     entities = [
-        OmronSensor(coordinator, item_key, entry) for item_key in coordinator.data
+        OmronSensor(coordinator, item_key, entry)
+        for item_key in [*expected_keys, *extra_keys]
     ]
     async_add_entities(entities)
 
@@ -115,4 +131,10 @@ class OmronSensor(CoordinatorEntity, SensorEntity):
                 model=item.device_model,
                 manufacturer="Omron",
             )
-        return DeviceInfo(identifiers={(DOMAIN, self._entry.entry_id)})
+        email = self._entry.data[CONF_EMAIL]
+        return DeviceInfo(
+            identifiers={(DOMAIN, format_entity_name(f"omron_{email}"))},
+            name=f"Omron {email}",
+            model="Omron Connect",
+            manufacturer="Omron",
+        )

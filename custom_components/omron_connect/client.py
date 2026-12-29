@@ -35,6 +35,11 @@ class OmronClient:
         self._session_token: str | None = None
         self._session = requests.Session()
 
+    @property
+    def tokens(self) -> tuple[str | None, str | None]:
+        """Return current (access_token, refresh_token)."""
+        return self._access_token, self._refresh_token
+
     def _headers(self) -> dict:
         """Build request headers."""
         headers = {
@@ -91,10 +96,10 @@ class OmronClient:
             "app": APP_NAME,
         }
         data = self._post("auth/otp/request-code", payload)
-        _LOGGER.debug("request_otp response: %s", data)
+        _LOGGER.debug("request_otp response keys: %s", sorted(data.keys()))
         session = data.get("session")
         if not session:
-            raise OmronAuthException(f"No session in OTP response: {data}")
+            raise OmronAuthException("No session in OTP response")
         self._session_token = session
         return session
 
@@ -109,10 +114,14 @@ class OmronClient:
             "app": APP_NAME,
         }
         data = self._post("auth/otp/verify-code", payload)
-        _LOGGER.debug("verify_otp response: %s", data)
+        _LOGGER.debug(
+            "verify_otp response: success=%s keys=%s",
+            data.get("success"),
+            sorted(data.keys()),
+        )
         # API returns 'success' (not 'isSuccess')
         if not data.get("success", False):
-            raise OmronAuthException(f"OTP verification failed: {data}")
+            raise OmronAuthException("OTP verification failed")
         # API returns accessToken as the bearer token, idToken as the JWT identity token
         self._access_token = data.get("accessToken")
         self._refresh_token = data.get("refreshToken")
@@ -178,8 +187,12 @@ class OmronClient:
         try:
             bp_readings = self.get_blood_pressure()
         except OmronServiceException as err:
-            _LOGGER.warning("Could not fetch blood pressure: %s", err)
-            bp_readings = bp_history or []
+            if not bp_history:
+                raise
+            _LOGGER.warning(
+                "Could not fetch blood pressure, using cached history: %s", err
+            )
+            bp_readings = bp_history
 
         # Merge with stored history (stored history may have more records)
         all_readings = bp_readings
